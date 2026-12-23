@@ -36,12 +36,8 @@ The project is completely free and open source.
 
 ---
 
-## Screenshots
+## Rigel Quran TV
 
-> Add your screenshots here.
+[Poster Screen](https://github.com/hatefali128-tech/Rigel-Quran/blob/main/PosterRigel.png)
+[](https://github.com/hatefali128-tech/Rigel-Quran/blob/main/RigelQuran.png)
 
-```md
-![Home Screen](https://github.com/hatefali128-tech/Rigel-Quran/blob/main/PosterRigel.png)
-![Reading Screen](https://github.com/hatefali128-tech/Rigel-Quran/blob/main/RigelQuran.png)
-![Translation Screen](docs/screenshots/translation.png)
-![Android TV](docs/screenshots/tv.png)
