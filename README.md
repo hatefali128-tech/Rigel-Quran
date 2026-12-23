@@ -1,92 +1,47 @@
-# Quran 786 TV — Multi-language Quran Player for [Android TV](https://www.android.com/tv/) | 4 Reciters, 4 Recitations, 100% Free, No Ads
+<div align="center">
 
-**Quran786TV** is a fork of [Arshad Quran TV](https://github.com/hatefali128-tech/Arshad_Quran_Android_TV), rebuilt and enhanced for Android TV.
+# Rigel Quran
+
+**A free, open-source Quran app for Android and Android TV.**
+
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Android%20TV-3DDC84?logo=android&logoColor=white)](https://github.com/hatefali128-tech/Rigel-Quran)
+[![Price](https://img.shields.io/badge/Price-100%25%20Free-brightgreen)](https://github.com/hatefali128-tech/Rigel-Quran)
+[![Reciters](https://img.shields.io/badge/Reciters-4-blue)](https://github.com/hatefali128-tech/Rigel-Quran)
+[![Styles](https://img.shields.io/badge/Styles-100%2B-purple)](https://github.com/hatefali128-tech/Rigel-Quran)
+[![Languages](https://img.shields.io/badge/Translations-240%2B%20Languages-orange)](https://github.com/hatefali128-tech/Rigel-Quran)
+
+**100% Free. No ads. No subscriptions. No hidden costs.**
+
+</div>
+
+---
+
+## About
+
+Rigel Quran is a modern Quran application designed for Android and Android TV. It provides a clean reading experience, multiple reciters, extensive styling options, and translations in more than 240 languages — with English available for every translation.
+
+The project is completely free and open source.
+
+---
 
 ## Features
 
-- High-quality Quran verses playback
-- **Multi-language translations in 210+ languages** powered by Google Translate
-- TV-optimized UI with remote control navigation
-- Fast and smooth browsing between surahs
-- Lightweight and easy to install
+- **4 Reciters** — Listen to the Holy Quran with multiple reciters.
+- **100+ Styles** — Over 100 customizable styles for reading and display.
+- **240+ Languages** — Translations in more than 240 languages.
+- **Bilingual Translations** — Every translation is also available in English.
+- **Android TV Optimized** — Designed to work well on large screens and TV devices.
+- **Fast and Lightweight** — Smooth performance on Android devices.
+- **Free Forever** — No ads, no subscriptions, and no hidden costs.
 
-## About This Fork
-
-This project is based on the original **Arshad Quran TV** Android application. Quran786TV adds:
-
-- Extended translation support for [**210+ languages** ](https://support.google.com/translate/thread/176587051/list-of-supported-languages-for-google-translate-s-website-translator?hl=en) via [Google Translate](https://translate.google.com/)
-- Improved UI/UX for large TV screens
-- Additional translation server selection options
-- Better performance and stability
-- 210+ Quran Translations — The Widest Language Variety for Learn Quran
-
-## Installation
-
-Download the APK from the [Releases](../../releases) page and install it on your Android TV device.
+---
 
 ## Screenshots
 
-> **Note:** The screenshots below are taken from the original **Arshad Quran TV** (Persian) project. This fork, **Quran786TV**, is fully in **English** and operates in English.
+> Add your screenshots here.
 
-![Screenshot 1](screenshots/1.png)
-![Screenshot 2](screenshots/6.png)
-![Screenshot 3](screenshots/3.png)
-![Screenshot 4](screenshots/4.png)
-![Screenshot 5](screenshots/5.png)
-![Screenshot 5](screenshots/7.png)
-![Screenshot 5](screenshots/8.png)
-![Screenshot 5](screenshots/9.png)
-![Screenshot 5](screenshots/10.png)
-![Screenshot 5](screenshots/11.png)
-![Screenshot 5](screenshots/12.png)
-
-
-## Download
-
-- [Cafe Bazaar English](https://cafebazaar.ir/app/ir.fena.qurantv786_tv?l=en)
-- [Cafe Bazaar Persian](https://cafebazaar.ir/app/ir.fena.arshadqurantv_arshad_quran_tv)
-
-
-
-## Website
-
-- [quran2.1fe.ir](https://quran2.1fe.ir/)
-- [source forge](https://sourceforge.net/projects/quran-786-tv-quran-android-tv/)
-- [cafe bazaar store](https://cafebazaar.ir/app/ir.fena.qurantv786_tv?l=en)
-
-
-## License
-
-MIT license. Free to use; all moral rights reserved by the developer.
-
-## Contact
-
-If you have any questions about this Privacy Policy, please contact us at:
-
-[alefsoft@protonmail.com]
-
-# 🚀📲 Please Publish This App on Google Play
-
-### 🙏 We need your support!
-
-If you find **Quran 786 TV** useful, please help us publish it on **Google Play** so more people can benefit from it.
-
-### ⭐ Your support helps us reach more users and keep the app free — with no ads.
-
----
-
-### ❤️🌙 Thank You for Supporting Quran 786 Android TV
-
----
-
-## ✨ Features
-
-- 🌍 **Multi-language support**
-- 🎙️ **4 Reciters**
-- 📖 **4 Recitations**
-- 🆓 **100% Free**
-- 🚫 **No Ads**
-- 📺 **Designed for Android TV**
-- 🎬 **Multimedia Quran player**
-
-If you find this project useful, please give it a star!
+```md
+![Home Screen](docs/screenshots/home.png)
+![Reading Screen](docs/screenshots/reading.png)
+![Translation Screen](docs/screenshots/translation.png)
+![Android TV](docs/screenshots/tv.png)
