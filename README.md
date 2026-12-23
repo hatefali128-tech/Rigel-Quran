@@ -1,6 +1,6 @@
 <div align="center">
 
-# Rigel Quran
+# Rigel Quran - Quran Player for [Android TV](https://www.android.com/tv/) And [Google TV](https://tv.google/)
 
 **A free, open-source Quran app for Android and Android TV.**
 
