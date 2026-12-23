@@ -1,0 +1,270 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#04060c}
+img{position:fixed;left:0;top:0;width:100%;height:100%;opacity:0;will-change:opacity;-webkit-user-select:none}
+</style>
+<body><img id="p" alt=""><img id="q" alt="">
+<script>
+/* «آیات آفاق» — دوازده منظرهٔ نورانی
+   ۱) هر منظره مرحله‌به‌مرحله و در زمان بیکاری کشیده می‌شود تا هیچ‌وقت رابط کاربری قفل نشود.
+   ۲) آیه‌های بعدی از پیش ساخته و به‌صورت JPEG فشرده در حافظه نگه داشته می‌شوند.
+   ۳) تعویض صفحه فقط محو شدنِ دو تصویر آماده روی GPU است. */
+var W=1280,H=720,PI=Math.PI,TAU=PI*2,FAM=12;
+/* ۱۱۰ پالت colorhunt.co : زمینه، آیه، ترجمه، طرح */
+var PAL=["252a34 08d9d6 eaeaea ff2e63","00204a 00bbf0 d9faff 005792","222831 00fff5 00adb5 393e46","14103b 7ec0e4 6789ba f02a71","010a43 ffc2c2 ff9d9d ff2e63","1e1548 fcd77f 2e99b0 ff2e4c","00204a 00bbf0 fdb44b 005792","480032 ffd2bb ff8b6a df0054","05004e ffcccc fb7777 ff0000","0e0220 d7fbf6 48e0e4 e40475","400082 f1e7b6 00bdaa fe346e","000000 12e6c8 a287f4 414141","1e2a78 f9ff21 ffd615 ff1f5a","363636 f8f8f8 ff894c dc2f2f","302387 00faac fffdaf ff3796","0e153a 22d1ee e2f3f5 3d5af1","032d3c 94fc13 f7ff56 4be3ac","24009c 10eaf0 f1f4df 0028ff","211572 fffdbb f4f4f4 24bddf","112f91 23eae6 f6ef98 1b7fbd","0f117a 12e2a3 ddf516 389168","010036 00d9e2 feff25 e34e00","060606 27cee4 ffffff 289099","000000 03c5fc f6e900 e48d26","000000 ffe700 ffd300 ff0000","000000 ffffff fffc00 7800ff","3b3b3b a0ff21 e1e1e1 a2a2a2","0b0b0b 00ffff ffaf00 ff0000","000000 02f5df 00c3fa 0003ff","161627 7dfffa ff6de0 00a1e0","701212 fffc00 ff8000 ff0000","45008d fff600 ff7600 ff009a","1c296b c5ff00 fccf16 b900ff","000000 ffb9ea 8185ff 6100ff","282f7f ffffff fbfbfb ed212c","29374c 64e92e f3ff00 184e72","353064 fdec3f 6de1c6 fb2b75","2e0101 00ff93 fa7272 641c1c","1d1d1d 00ff89 91ffb8 26ef55","000000 00e1ff 9653ff c810ff","2c2d34 efd510 f2910a e94822","303841 f6c90e eeeeee 3a4750","120136 fcbf1e 40bad5 035aa6","2b2b28 e3b04b f8f8f8 f1d6ab","263f44 ffd369 fff1cf 015668","343434 fcfaf1 cacaca e6b31e","282f44 f5d061 ececec e6af2e","000000 f5b553 f7f7f7 854836","000000 f0a500 dbdbdb cf7500","1c1259 fcd307 d5daeb ee4266","04322e f8c43a 35d0ba c93d1b","10316b fdbe34 f2f7ff 0b409c","23033c ffe037 1dcd9f 088c6f","2f2b2b ffc468 fff7ca f3368d","001f3f ffd717 0da574 083358","280f34 f6c667 bff4ed b30753","2c3848 f7de1c 45b7b8 706381","301551 f7d914 ed8a0a 492b7b","083c5a fcc72c e4f4fd 4cb648","07031a fbd46d f4f6ff 4f8a8b","1b2023 f4be11 ffffff a71111","1402ae fde653 4ecd10 ff7315","014056 d9ff00 54fffc ffbe00","473900 ffe365 ffbc65 ff9665","14139a ffb400 f8ff65 ff85ec","251010 fccc0a a7a0a0 9d0f0f","111111 f3b727 eef020 2ac655","000000 ffaa00 ffffff f5f5f5","090909 fdde00 949494 3b579d","213144 ffc967 50d8ff ff7d7d","180040 ffcd15 ff4300 143baf","492557 f3c15d eee729 8d62a9","000000 e69714 ffffff 174c87","000000 eed831 e5e675 1e1313","272828 f2c200 ced2d4 899295","222831 eeeeee 00adb5 393e46","112d4e f9f7f7 dbe2ef 3f72af","071a52 a7ff83 17b978 086972","27296d f5c7f7 a393eb 5e63b6","4a266a ffd9e8 de95ba 7f4a88","0e3150 f7e9e3 ffc0c2 6dc9c8","00043c ffa3ac 00c9b1 005d6c","272343 ffffff e3f6f5 bae8e8","020205 f2f4f7 e43a19 111f4d","0b3846 fcd2c2 ffbbbb 294a66","1a0841 ffad5a ff5959 4f9da6","3d0240 fae3e3 b7b7b7 137083","22313f e4f1fe 8dc6ff 34495e","070d59 ceddef 5893d4 1f3c88","27253d f5f5c6 7da87b 326765","062743 f9f9f9 ff7a8a 113a5d","2e279d dff6f0 46b3e6 4d80e4","390050 e1f5f2 6bc5d2 5a5d9d","1a3263 e8e2db fab95b f5564e","630a10 fcf0c8 f7d098 911f27","2c2c2c fcfcfc 83ffe6 ff5f5f","481380 ffe2ff efb1ff 7f78d2","000249 ff8b8b ff5151 0f4392","0b032d ffb997 f67e7d 843b62","3a0077 fffcea a5f2e7 8983f3","0a3442 7fffd6 3ad3cd 104455","303841 eeeeee ea9215 3a4750","0b0b0d d3d5fd 929aab 474a56","300532 fef8dd f6dec4 aa3763","01352c e1eacd bad8b6 61b390","090089 fcdc74 91ceff 0060ca","5b2e35 f5e4c3 f59aa3 34a7b2","360982 fde8cb ff9797 b72a67","35013f 99ddcc ff5da2 b643cd","003459 fce38a 02c39a 028090"];
+/* اسلیمی: کاشی شفاف ۶۴ پیکسلی؛ ۱۱۰ ترکیب متفاوت */
+function arabesque(d,col){var S=64,c=canvas(S,S),k=c.getContext('2d'),id=d%110*37%128,n=[6,8,10,12][id&3],m=id>>2&3,e=id>>4&3,st=id>>6&1;
+  k.strokeStyle=col;k.lineWidth=1;k.lineCap=k.lineJoin='round';
+  function rep(x,y,times,path){k.save();k.translate(x,y);for(var i=0;i<times;i++){k.stroke(path);k.rotate(TAU/times)}k.restore()}
+  function P(s){return new Path2D(s)}
+  function ring(x,y,r){k.beginPath();k.arc(x,y,r,0,TAU);k.stroke()}
+  var r=S*.31,w=r*3.2/n,q=S*.2,h=S/2,x,y;
+  function f(a){return a.map(function(v){return typeof v==='number'?v.toFixed(2):v}).join(' ')}
+  rep(h,h,4,P(st?f(['M',0,-S*.31,'C',S*.1,-S*.38,-S*.1,-S*.43,0,-S*.5,'M',0,-S*.39,'Q',S*.13,-S*.36,S*.14,-S*.46,'M',0,-S*.39,'Q',-S*.13,-S*.36,-S*.14,-S*.46])
+    :f(['M',S*.18,-S*.2,'C',S*.3,-S*.28,S*.22,-S*.42,S*.36,-S*.36,'M',S*.2,-S*.18,'C',S*.28,-S*.3,S*.42,-S*.22,S*.36,-S*.36])));
+  rep(h,h,n,P([f(['M',0,-r*.22,'C',w,-r*.45,w*.7,-r*.85,0,-r,'C',-w*.7,-r*.85,-w,-r*.45,0,-r*.22]),
+    f(['M',0,-r,'Q',w*.15,-r*.72,w*.55,-r*.6,'L',0,-r*.3,'L',-w*.55,-r*.6,'Q',-w*.15,-r*.72,0,-r]),
+    f(['M',-w*.62,-r*.72,'C',-w*.6,-r*1.08,w*.6,-r*1.08,w*.62,-r*.72]),
+    f(['M',0,-r*.16,'C',-w*.2,-r*.6,w*.2,-r,w*.75,-r*.88,'C',w*1.15,-r*.74,w*.8,-r*.5,w*.48,-r*.66])][m]));
+  ring(h,h,r*[.14,.18,.46,.16][m]);
+  for(x=0;x<=S;x+=S)for(y=0;y<=S;y+=S){
+    if(e===0)rep(x,y,8,P(f(['M',0,-q*.3,'Q',q*.38,-q*.7,0,-q,'Q',-q*.38,-q*.7,0,-q*.3])));
+    else if(e===1){var a=q*.62,sq=P(f(['M',-a,-a,'L',a,-a,a,a,-a,a,'Z']));rep(x,y,8,sq);ring(x,y,q*.28)}
+    else if(e===2){ring(x,y,q*.34);rep(x,y,4,P(f(['M',0,-q,'C',q*.3,-q*.7,q*.22,-q*.46,0,-q*.46,'C',-q*.22,-q*.46,-q*.3,-q*.7,0,-q])))}
+    else rep(x,y,4,P(f(['M',0,0,'C',q*.1,-q*.55,q*.45,-q*.95,q*.75,-q*.72,'C',q*.95,-q*.5,q*.62,-q*.34,q*.5,-q*.52])))}
+  return c}
+function canvas(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+var work=canvas(W,H),g=work.getContext('2d'),P,R,C;
+
+/* ───────── ابزار ───────── */
+function seed(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function r(a,b){return a+R()*(b-a)}
+function rgb(h){var n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
+function rgba(h,a){var c=rgb(h);return'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+function mix(x,y,t){var a=rgb(x),b=rgb(y),o='#',i;for(i=0;i<3;i++)o+=('0'+Math.round(a[i]+(b[i]-a[i])*t).toString(16)).slice(-2);return o}
+function lin(x0,y0,x1,y1,s){var q=g.createLinearGradient(x0,y0,x1,y1),i;for(i=0;i<s.length;i+=2)q.addColorStop(s[i],s[i+1]);return q}
+function box(c,x,y,w,h){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function dot(x,y,rad,c){g.fillStyle=c;g.beginPath();g.arc(x,y,rad,0,TAU);g.fill()}
+function halo(x,y,rad,c,a){var q=g.createRadialGradient(x,y,0,x,y,rad);q.addColorStop(0,rgba(c,a));q.addColorStop(.25,rgba(c,a*.45));q.addColorStop(.6,rgba(c,a*.12));q.addColorStop(1,rgba(c,0));box(q,x-rad,y-rad,rad*2,rad*2)}
+function add(fn){g.save();g.globalCompositeOperation='lighter';fn();g.restore()}
+
+/* نویز برای ابر، مه و سحابی */
+function noiser(){var L=[],i;for(i=0;i<4096;i++)L[i]=R();
+  function n(x,y){var xi=Math.floor(x),yi=Math.floor(y),u=x-xi,v=y-yi;u=u*u*(3-2*u);v=v*v*(3-2*v);
+    function k(a,b){return L[((a&63)<<6)|(b&63)]}
+    var p=k(xi,yi),q=k(xi+1,yi),s=k(xi,yi+1),t=k(xi+1,yi+1);return p+(q-p)*u+(s-p)*v+(p-q-s+t)*u*v}
+  return function(x,y){return n(x,y)*.52+n(x*2.1,y*2.1)*.27+n(x*4.3,y*4.3)*.14+n(x*8.7,y*8.7)*.07}}
+/* بافت ابری: کوچک ساخته و نرم بزرگ می‌شود */
+function cloud(col,sx,sy,mask,alpha,add_){var w=224,h=126,c=canvas(w,h),x=c.getContext('2d'),d=x.createImageData(w,h),n=noiser(),k=rgb(col),i,j,o=0,ox=R()*40,oy=R()*40;
+  for(j=0;j<h;j++)for(i=0;i<w;i++,o+=4){var u=i/w,v=j/h,m=mask(u,v),a=0;
+    if(m>0){var wx=n(u*sx+ox,v*sy+oy),f=n(u*sx+wx*1.6+oy,v*sy+wx*1.6+ox);a=Math.max(0,f-.42)*2.6*m}
+    d.data[o]=k[0];d.data[o+1]=k[1];d.data[o+2]=k[2];d.data[o+3]=Math.min(1,a)*alpha*255}
+  x.putImageData(d,0,0);g.save();if(add_)g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;g.drawImage(c,0,0,W,H);g.restore()}
+function band(y,s){return function(u,v){var t=(v-y)/s;return Math.max(0,1-t*t)}}
+
+/* ───────── اجزای طبیعت ───────── */
+function sky(stops){box(lin(0,0,0,H,stops),0,0,W,H)}
+function stars(n,maxY,bright){var i,x,y,s;for(i=0;i<n;i++){x=R()*W;y=Math.pow(R(),1.4)*maxY;s=R();
+  g.globalAlpha=(.25+R()*.75)*(1-y/maxY*.6);box(s>.9?C.gold:'#fff',x,y,s>.96?2.2:1.2,s>.96?2.2:1.2)}
+  g.globalAlpha=1;add(function(){for(i=0;i<(bright||0);i++){x=R()*W;y=R()*maxY*.55;s=r(9,22);halo(x,y,s,C.light,.55);
+    box(lin(x-s,0,x+s,0,[0,'rgba(255,255,255,0)',.5,'rgba(255,255,255,.75)',1,'rgba(255,255,255,0)']),x-s,y-.6,s*2,1.2);
+    box(lin(0,y-s,0,y+s,[0,'rgba(255,255,255,0)',.5,'rgba(255,255,255,.75)',1,'rgba(255,255,255,0)']),x-.6,y-s,1.2,s*2);dot(x,y,1.7,'#fff')}})}
+function crescent(x,y,rad,tilt){add(function(){halo(x,y,rad*6,C.light,.32)});
+  var s=Math.ceil(rad*2+8),c=canvas(s,s),k=c.getContext('2d'),m=s/2,q=k.createLinearGradient(0,0,s,s);q.addColorStop(0,'#fffdf4');q.addColorStop(1,mix(C.gold,'#ffffff',.25));
+  k.fillStyle=q;k.beginPath();k.arc(m,m,rad,0,TAU);k.fill();k.globalCompositeOperation='destination-out';k.beginPath();k.arc(m+rad*.42,m-rad*.2,rad*.9,0,TAU);k.fill();
+  g.save();g.translate(x,y);g.rotate(tilt);g.drawImage(c,-m,-m);g.restore()}
+function orb(x,y,rad){add(function(){halo(x,y,rad*7,C.light,.34);halo(x,y,rad*2.6,C.gold,.45)});
+  dot(x,y,rad,lin(0,y-rad,0,y+rad,[0,'#fffaf0',1,mix(C.gold,'#ffffff',.2)]));
+  g.save();g.beginPath();g.arc(x,y,rad,0,TAU);g.clip();var i;for(i=0;i<14;i++)dot(x+r(-rad,rad)*.75,y+r(-rad,rad)*.75,r(rad*.07,rad*.24),rgba(C.gold,.13));g.restore()}
+/* خط‌الرأس کوه با جابه‌جایی نقطهٔ میانی */
+function ridge(y,amp,rough){var p=[y+r(-amp,amp)*.5,y+r(-amp,amp)*.5],a=amp,i,j,q;for(i=0;i<8;i++){q=[];for(j=0;j<p.length-1;j++){q.push(p[j],(p[j]+p[j+1])/2+r(-a,a))}q.push(p[p.length-1]);p=q;a*=rough}return p}
+function land(p,fill,rim,drop){var i,n=p.length-1;g.beginPath();g.moveTo(0,H);for(i=0;i<=n;i++)g.lineTo(i*W/n,p[i]+(drop?drop(i/n):0));g.lineTo(W,H);g.closePath();g.fillStyle=fill;g.fill();
+  if(rim){g.beginPath();for(i=0;i<=n;i++)g[i?'lineTo':'moveTo'](i*W/n,p[i]+(drop?drop(i/n):0));g.strokeStyle=rim;g.lineWidth=1.4;g.stroke()}}
+function mist(y,h,a,c){box(lin(0,y-h,0,y+h,[0,rgba(c||C.hor,0),.5,rgba(c||C.hor,a),1,rgba(c||C.hor,0)]),0,y-h,W,h*2)}
+/* انعکاس روی آب: نوارهای تصویر بالای افق، وارونه و موج‌دار */
+function water(hy,shade){var c=canvas(W,H);c.getContext('2d').drawImage(work,0,0);
+  box(lin(0,hy,0,H,[0,mix(C.mid,C.top,.35),1,C.top]),0,hy,W,H-hy);
+  var y,d=0,h,sh;for(y=hy;y<H;y+=h){d=y-hy;h=2+d*.035;sh=Math.sin(y*.9)*(1+d*.07)+r(-1,1)*d*.05;g.globalAlpha=Math.max(0,.75-d/(H-hy)*.6);g.drawImage(c,0,Math.max(0,hy-d*1.15-h),W,h,sh,y,W,h+.6)}
+  g.globalAlpha=1;box(rgba(C.top,shade),0,hy,W,H-hy);box(rgba(C.light,.45),0,hy,W,1)}
+function glitter(x,hy,n){add(function(){var i,t,y,w;for(i=0;i<n;i++){t=Math.pow(R(),1.3);y=hy+2+t*(H-hy);w=r(3,14)+t*46;g.globalAlpha=(1-t*.65)*r(.15,.75);box(C.light,x+r(-1,1)*(14+t*150)-w/2,y,w,1+t*1.8)}g.globalAlpha=1})}
+/* نخل */
+function palm(x,y,h,lean,col){var tx=x+lean,ty=y-h,i,j,t;g.strokeStyle=col;g.fillStyle=col;g.lineCap='round';
+  function at(t){return[x+(tx-x)*t*t,y-(y-ty)*t]}
+  for(i=0;i<30;i++){var a=at(i/30),b=at((i+1)/30);g.lineWidth=h*.045*(1-i/45);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+  for(i=0;i<11;i++){var an=-PI*1.12+i*PI*1.24/10+r(-.12,.12),L=h*r(.34,.5),ex=tx+Math.cos(an)*L,ey=ty+Math.sin(an)*L*.6+L*.42,mx=tx+Math.cos(an)*L*.55,my=ty+Math.sin(an)*L*.75-L*.12;
+    g.lineWidth=2.6;g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo(mx,my,ex,ey);g.stroke();
+    g.beginPath();for(j=2;j<26;j++){t=j/26;var u=1-t,px=u*u*tx+2*u*t*mx+t*t*ex,py=u*u*ty+2*u*t*my+t*t*ey,dx=2*u*(mx-tx)+2*t*(ex-mx),dy=2*u*(my-ty)+2*t*(ey-my),d=Math.atan2(dy,dx),l=L*.24*Math.sin(t*PI*.9+.15);
+      [-1,1].forEach(function(s){var q=d+s*.85;g.moveTo(px-3,py);g.quadraticCurveTo(px+Math.cos(q)*l*.6,py+Math.sin(q)*l*.6,px+Math.cos(q)*l*.85,py+Math.sin(q)*l*.85+l*.4);g.lineTo(px+4,py)})}g.fill()}
+  for(i=0;i<9;i++)dot(tx+r(-12,12),ty+r(2,22),r(4,6),col)}
+function pine(x,y,h){g.beginPath();g.moveTo(x,y-h);var i,n=7;for(i=1;i<=n;i++){g.lineTo(x+h*.21*i/n,y-h+h*i/n);g.lineTo(x+h*.09*i/n,y-h+h*i/n-h*.04)}
+  for(i=n;i>0;i--){g.lineTo(x-h*.09*i/n,y-h+h*i/n-h*.04);g.lineTo(x-h*.21*i/n,y-h+h*i/n)}g.closePath();g.fill()}
+/* گنبد و گلدسته */
+function dome(x,base,w,col){var h=w*1.05;g.fillStyle=col;g.fillRect(x-w,base-w*.45,w*2,w*.45+2);var b=base-w*.45;
+  g.beginPath();g.moveTo(x-w*.9,b);g.bezierCurveTo(x-w*1.18,b-h*.55,x-w*.35,b-h*.8,x,b-h*1.18);g.bezierCurveTo(x+w*.35,b-h*.8,x+w*1.18,b-h*.55,x+w*.9,b);g.fill();
+  g.fillRect(x-1,b-h*1.45,2,h*.3);dot(x,b-h*1.45,Math.max(2,w*.05),C.gold)}
+function minaret(x,base,h,col){var w=h*.045;g.fillStyle=col;g.fillRect(x-w,base-h,w*2,h);[.62,.9].forEach(function(t){g.fillRect(x-w*2.1,base-h*t,w*4.2,w*.8)});dome(x,base-h,w*1.3,col)}
+function windows(x,y,n,gap,w,h){var i;for(i=0;i<n;i++){var px=x+(i-(n-1)/2)*gap;add(function(){halo(px,y-h/2,h*1.6,C.gold,.3)});
+  g.fillStyle=mix(C.gold,'#ffffff',.3);g.beginPath();g.moveTo(px-w/2,y);g.lineTo(px-w/2,y-h*.6);g.quadraticCurveTo(px-w/2,y-h*.85,px,y-h);g.quadraticCurveTo(px+w/2,y-h*.85,px+w/2,y-h*.6);g.lineTo(px+w/2,y);g.fill()}}
+function lantern(x,len,s){var y=len;g.strokeStyle=rgba(C.gold,.55);g.lineWidth=1.3;g.beginPath();g.moveTo(x,0);g.lineTo(x,y);g.stroke();
+  add(function(){halo(x,y+s*1.25,s*5,C.gold,.42)});
+  function path(){g.beginPath();g.moveTo(x-s*.42,y+s*.55);g.lineTo(x+s*.42,y+s*.55);g.lineTo(x+s*.72,y+s*1.15);g.lineTo(x+s*.42,y+s*2.05);g.lineTo(x-s*.42,y+s*2.05);g.lineTo(x-s*.72,y+s*1.15);g.closePath()}
+  path();var q=g.createRadialGradient(x,y+s*1.4,1,x,y+s*1.3,s);q.addColorStop(0,'#fffbe8');q.addColorStop(.45,C.gold);q.addColorStop(1,mix(C.gold,C.a,.7));g.fillStyle=q;g.fill();
+  var m=mix(C.gold,C.top,.62);g.strokeStyle=m;g.lineWidth=Math.max(1.4,s*.07);g.stroke();
+  [-.36,0,.36].forEach(function(k){g.beginPath();g.moveTo(x+s*k*.6,y+s*.55);g.quadraticCurveTo(x+s*k*1.9,y+s*1.2,x+s*k*.6,y+s*2.05);g.stroke()});
+  g.fillStyle=m;g.beginPath();g.moveTo(x-s*.55,y+s*.57);g.quadraticCurveTo(x-s*.1,y+s*.42,x,y);g.quadraticCurveTo(x+s*.1,y+s*.42,x+s*.55,y+s*.57);g.fill();
+  g.fillRect(x-s*.48,y+s*2.03,s*.96,s*.13);g.beginPath();g.moveTo(x-s*.25,y+s*2.15);g.lineTo(x,y+s*2.6);g.lineTo(x+s*.25,y+s*2.15);g.fill();dot(x,y+s*2.68,s*.08,C.gold)}
+
+/* ───────── دوازده منظره؛ هر کدام چند مرحلهٔ کوتاه ───────── */
+function side(){return R()<.5?0:1}
+function X(s,v){return s?W-v:v}
+var S=[
+/* ۰ شب و هلال */
+function(){var s=side();return[
+  function(){sky([0,C.top,.55,C.mid,.86,mix(C.mid,C.hor,.7),1,C.hor]);stars(650,560,0)},
+  function(){var a=r(-.5,-.28)*(s?-1:1);cloud(mix(C.light,C.b,.45),3.5,5,function(u,v){var t=(v-.33-(u-.5)*a)/.2;return Math.max(0,1-t*t)},.5,1);stars(260,480,9)},
+  function(){crescent(X(s,r(150,230)),r(105,150),r(44,56),s?.5:-.2)},
+  function(){land(ridge(575,55,.56),mix(C.top,C.hor,.42),rgba(C.light,.35));mist(610,60,.35);land(ridge(635,46,.55),mix(C.top,C.mid,.3),rgba(C.light,.18));land(ridge(692,30,.55),mix(C.top,'#000000',.35))}]},
+/* ۱ سپیده‌دم */
+function(){var s=side(),sx=X(s,r(230,390));return[
+  function(){sky([0,C.top,.38,C.mid,.66,C.hor,.8,mix(C.gold,C.hor,.25),1,C.gold]);stars(170,250,3)},
+  function(){cloud(mix(C.gold,C.a,.35),3,13,band(.42,.24),.6,0)},
+  function(){add(function(){var i,a,w;for(i=0;i<17;i++){a=-PI+i*PI/16+r(-.05,.05);w=r(.018,.05);g.fillStyle=rgba(C.light,r(.025,.06));g.beginPath();g.moveTo(sx,540);g.lineTo(sx+Math.cos(a-w)*1300,540+Math.sin(a-w)*1300);g.lineTo(sx+Math.cos(a+w)*1300,540+Math.sin(a+w)*1300);g.fill()}});orb(sx,r(495,520),52)},
+  function(){var i;for(i=0;i<5;i++){var y=525+i*42;land(ridge(y,62-i*7,.55),mix(mix(C.hor,C.gold,.2),mix(C.top,'#000000',.2),.3+i*.17),i<2?rgba(C.light,.5):null);mist(y+40,34,.3-i*.04,C.gold)}}]},
+/* ۲ کویر */
+function(){var s=side();return[
+  function(){sky([0,C.top,.5,C.mid,.78,C.hor,1,mix(C.hor,C.gold,.45)]);stars(480,430,5)},
+  function(){orb(X(s,r(190,290)),r(130,175),r(48,62))},
+  function(){function dune(y0,y1,cx,col,lit){var y=y1;g.beginPath();g.moveTo(0,H);g.lineTo(0,y0+40);g.bezierCurveTo(cx*.45,y0+25,cx*.7,y0-20,cx,y0-28);g.bezierCurveTo(cx+(W-cx)*.22,y0+30,cx+(W-cx)*.55,y,W,y+18);g.lineTo(W,H);g.fillStyle=col;g.fill();g.strokeStyle=rgba(C.light,.4);g.lineWidth=1.6;g.beginPath();g.moveTo(0,y0+40);g.bezierCurveTo(cx*.45,y0+25,cx*.7,y0-20,cx,y0-28);g.bezierCurveTo(cx+(W-cx)*.22,y0+30,cx+(W-cx)*.55,y,W,y+18);g.stroke();
+      g.beginPath();g.moveTo(cx,y0-28);g.bezierCurveTo(cx+(W-cx)*.22,y0+30,cx+(W-cx)*.55,y,W,y+18);g.lineTo(W,H);g.bezierCurveTo(cx+(W-cx)*.5,H-70,cx-60,y0+80,cx,y0-28);g.fillStyle=lit;g.fill()}
+    var base=mix(C.top,C.gold,.3);
+    dune(555,585,r(280,520),lin(0,520,0,H,[0,mix(base,C.hor,.6),1,C.mid]),rgba(C.top,.3));
+    dune(610,575,r(760,1000),lin(0,550,0,H,[0,base,1,mix(C.top,C.mid,.4)]),rgba(C.top,.45));
+    dune(668,690,r(300,620),lin(0,630,0,H,[0,mix(C.top,C.gold,.2),1,C.top]),rgba('#000000',.3))},
+  function(){g.strokeStyle=rgba(C.gold,.09);g.lineWidth=1.2;var i,y,x;for(i=0;i<22;i++){y=668+i*3.2;x=r(0,900);g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+90,y-9,x+180,y+9,x+r(230,380),y);g.stroke()}}]},
+/* ۳ دریای مهتاب */
+function(){var s=side(),mx=X(s,r(200,330));return[
+  function(){sky([0,C.top,.52,C.mid,.74,C.hor,1,C.hor]);stars(380,450,5)},
+  function(){orb(mx,r(170,230),r(52,68))},
+  function(){cloud(mix(C.hor,C.light,.35),3,14,band(.56,.18),.7,0);cloud(C.top,2.4,7,band(.04,.3),.7,0)},
+  function(){var p=ridge(552,20,.55),q=s?0:1;land(p,mix(C.top,C.mid,.35),null,function(t){return Math.pow(Math.abs(t-q),.6)*110-30});water(560,.3)},
+  function(){glitter(mx,560,330)}]},
+/* ۴ کهکشان */
+function(){var s=side(),cx=X(s,r(170,280)),cy=r(150,230);return[
+  function(){sky([0,mix(C.top,'#000000',.45),.6,C.top,1,mix(C.mid,'#000000',.15)]);stars(520,H,0)},
+  function(){cloud(C.a,3.2,2.4,function(u,v){var x=(u-(s?.12:.88))/.55,y=(v-.72)/.62;return Math.max(0,1.25-x*x-y*y)},1,1)},
+  function(){cloud(C.b,4,3,function(u,v){var x=(u-(s?.85:.15))/.5,y=(v-.2)/.5;return Math.max(0,1.1-x*x-y*y)},.9,1)},
+  function(){cloud(mix(C.gold,C.a,.3),6,5,function(u,v){var x=(u-(s?.1:.9))/.34,y=(v-.82)/.4;return Math.max(0,1-x*x-y*y)},.75,1)},
+  function(){add(function(){g.save();g.translate(cx,cy);g.rotate(r(-.6,.6));g.scale(1,.46);halo(0,0,150,C.light,.55);var i,k,t,a,d;
+      for(k=0;k<3;k++)for(i=0;i<460;i++){t=R();a=k*TAU/3+t*4.6+r(-.28,.28);d=12+t*190+r(-9,9);g.globalAlpha=(1-t)*.9+.08;box(R()<.3?C.gold:'#dfe8ff',Math.cos(a)*d,Math.sin(a)*d,1.6,1.6)}g.globalAlpha=1;halo(0,0,42,'#ffffff',.9);g.restore()});stars(160,H,13)}]},
+/* ۵ باران رحمت */
+function(){return[
+  function(){sky([0,C.top,.45,C.mid,.75,C.hor,1,C.mid])},
+  function(){cloud(mix(C.top,'#000000',.3),3,5,function(u,v){return Math.max(0,1.1-v*2)},1,0);cloud(mix(C.hor,C.light,.35),3.5,6,band(.3,.3),.55,0)},
+  function(){var x=r(200,1080);add(function(){halo(x,250,330,C.light,.16)});land(ridge(590,34,.56),mix(C.top,C.mid,.45),rgba(C.light,.3));mist(600,50,.4);water(622,.28)},
+  function(){var i,x,y,w;g.lineWidth=1.3;for(i=0;i<34;i++){x=R()*W;y=r(636,712);w=(y-615)*r(.2,.7);[1,.55].forEach(function(k){g.strokeStyle=rgba(C.light,.3*k);g.beginPath();g.save();g.translate(x,y);g.scale(1,.24);g.arc(0,0,w*k,0,TAU);g.restore();g.stroke()})}
+    add(function(){for(i=0;i<520;i++){x=R()*(W+80);y=R()*640;w=r(14,40);g.strokeStyle=rgba(C.light,r(.07,.3));g.lineWidth=r(.6,1.4);g.beginPath();g.moveTo(x,y);g.lineTo(x-w*.22,y+w);g.stroke()}})}]},
+/* ۶ نخلستان */
+function(){var s=side(),sx=X(s,r(330,470));return[
+  function(){sky([0,C.top,.4,C.mid,.66,C.hor,.84,C.gold,1,C.gold]);stars(150,240,3)},
+  function(){orb(sx,520,r(70,88));cloud(mix(C.a,C.top,.3),2.6,16,band(.6,.18),.65,0)},
+  function(){land(ridge(568,18,.55),mix(C.top,C.hor,.4));water(580,.2);glitter(sx,580,190)},
+  function(){var col=mix(C.top,'#000000',.5),a=X(s,r(75,125)),b=X(s,W-r(90,150));
+    g.fillStyle=col;[a,b].forEach(function(x){g.beginPath();g.ellipse(x,728,r(210,300),r(55,80),0,0,TAU);g.fill()});
+    palm(a,700,r(500,560),s?-45:45,col);palm(X(s,215),715,r(300,370),s?-65:65,col);palm(b,710,r(350,430),s?40:-40,col)}]},
+/* ۷ بر فراز ابرها */
+function(){var s=side(),sx=X(s,r(220,360));
+  /* دریای ابر با پرسپکتیو؛ لبهٔ بالای هر توده نور خورشید را می‌گیرد */
+  function sea(){var w=320,h=96,top=500,c=canvas(w,h),k=c.getContext('2d'),d=k.createImageData(w,h),n=noiser(),
+    lit=rgb(mix(C.gold,C.light,.35)),mid=rgb(mix(C.hor,C.gold,.2)),dk=rgb(mix(C.mid,C.top,.35)),i,j,o=0,m;
+    for(j=0;j<h;j++){var v=j/h,z=1/(v*.85+.17);for(i=0;i<w;i++,o+=4){var x=(i/w-.5)*z*7+20,f=n(x,z*2.6),up=n(x,z*2.6+.22),
+      l=Math.max(0,Math.min(1,(f-up)*4.5+(f-.5)*.9)),sun=Math.max(0,1-Math.abs(i*4-sx)/700),deep=Math.max(0,Math.min(1,(v-.25)*1.1+(.52-f)*1.4));
+      for(m=0;m<3;m++){var col=mid[m]+(dk[m]-mid[m])*deep;d.data[o+m]=col+(lit[m]-col)*l*(.45+.55*sun)*(1-v*.45)}
+      d.data[o+3]=Math.max(0,Math.min(1,v*9+(f-.55)*5))*255}}
+    k.putImageData(d,0,0);g.imageSmoothingEnabled=true;g.drawImage(c,0,top,W,H-top)}
+  return[
+  function(){sky([0,C.top,.5,C.mid,.7,C.hor,.76,C.gold,1,C.mid]);stars(330,360,7)},
+  function(){crescent(X(1-s,r(160,250)),r(100,140),34,s?-.3:.5);orb(sx,500,46);cloud(mix(C.hor,C.gold,.4),2.6,15,band(.62,.12),.6,0)},
+  sea,
+  function(){mist(522,34,.5,mix(C.gold,C.hor,.3));add(function(){halo(sx,525,300,C.gold,.28)})}]},
+/* ۸ شفق */
+function(){return[
+  function(){sky([0,mix(C.top,'#000000',.35),.6,C.top,1,C.mid]);stars(430,520,6)},
+  function(){add(function(){[[mix(C.b,'#3dffb0',.6),r(250,310),.62],[mix(C.a,C.light,.45),r(180,240),.42]].forEach(function(k){var x,y,h,ph=R()*9,p2=R()*9;
+      for(x=-10;x<W+10;x+=5){y=k[1]+Math.sin(x*.0062+ph)*70+Math.sin(x*.017+p2)*22;h=150+95*Math.sin(x*.011+p2)+r(-22,22);var a=k[2]*(.55+.45*Math.sin(x*.043+ph)*Math.sin(x*.0093+p2));
+        box(lin(0,y-h,0,y+26,[0,rgba(k[0],0),.82,rgba(k[0],Math.max(.03,a)),1,rgba(k[0],0)]),x,y-h,5,h+26)}})})},
+  function(){var p=ridge(505,150,.56);land(p,lin(0,420,0,600,[0,mix(C.light,C.mid,.35),.4,mix(C.mid,C.hor,.35),1,C.top]),rgba(C.light,.55),function(t){return 55-Math.abs(t-.5)*130});
+    land(ridge(578,30,.55),mix(C.top,'#000000',.25));water(590,.28)},
+  function(){var x,col=mix(C.top,'#000000',.55);g.fillStyle=col;for(x=0;x<W;x+=r(13,30)){var e=Math.abs(x-640)/640;if(e>.45)pine(x,r(712,730),r(30,60)+(e-.45)*190)}}]},
+/* ۹ شهر نور */
+function(){var s=side();return[
+  function(){sky([0,C.top,.45,C.mid,.73,C.hor,.9,mix(C.hor,C.gold,.5),1,C.gold]);stars(330,380,5)},
+  function(){crescent(X(s,r(170,260)),r(105,150),46,s?.5:-.2);cloud(mix(C.hor,C.light,.2),2.8,15,band(.62,.16),.45,0)},
+  function(){var col=mix(C.top,C.hor,.35),x=0,w;while(x<W){w=r(26,70);var h=r(20,70);g.fillStyle=col;g.fillRect(x,610-h,w+1,h+20);if(R()<.28)dome(x+w/2,610-h,w*.38,col);x+=w}mist(605,45,.4,C.gold)},
+  function(){var col=mix(C.top,'#000000',.3),mx=X(1-s,r(250,310));g.fillStyle=col;g.fillRect(0,612,W,H-612);
+    minaret(mx-190,615,r(285,330),col);minaret(mx+190,615,r(285,330),col);dome(mx-105,615,48,col);dome(mx+105,615,48,col);g.fillStyle=col;g.fillRect(mx-92,540,184,75);dome(mx,548,86,col);windows(mx,603,7,24,11,30);
+    var ox=X(s,r(150,260));minaret(ox+105,615,r(170,215),col);dome(ox,615,52,col);windows(ox,603,3,22,9,22)},
+  function(){water(626,.22)}]},
+/* ۱۰ فانوس‌ها */
+function(){return[
+  function(){sky([0,C.top,.55,C.mid,1,mix(C.mid,C.a,.55)]);stars(260,H,4)},
+  function(){cloud(mix(C.a,C.light,.2),3,4,function(u,v){return Math.max(0,v*1.5-.5)},.5,1);
+    add(function(){var i,x,y,s;for(i=0;i<48;i++){x=R()*W;y=r(360,H);s=r(4,26);halo(x,y,s*1.6,R()<.6?C.gold:C.light,r(.12,.4))}})},
+  function(){lantern(r(75,110),r(110,210),r(40,48));lantern(r(1170,1205),r(130,230),r(40,48))},
+  function(){lantern(r(190,230),r(30,90),r(24,30));lantern(r(1050,1090),r(35,95),r(24,30));lantern(r(300,350),r(5,35),15);lantern(r(930,980),r(5,35),15)}]},
+/* ۱۱ جنگل مه */
+function(){var s=side(),sx=X(s,r(200,320));return[
+  function(){sky([0,C.top,.45,C.mid,.75,C.hor,1,mix(C.hor,C.light,.3)]);stars(200,300,4)},
+  function(){orb(sx,r(150,200),r(46,58))},
+  function(){var i;for(i=0;i<2;i++)layer(i)},
+  function(){layer(2)},
+  function(){layer(3);add(function(){var i;for(i=0;i<60;i++){var x=R()<.5?r(0,330):r(950,W),y=r(480,710);halo(x,y,r(4,11),C.gold,.75)}})}];
+  function layer(i){var p=ridge(500+i*58,44,.55),n=p.length-1,x,col=mix(C.hor,mix(C.top,'#000000',.4),.28+i*.23);g.fillStyle=col;land(p,col);
+    for(x=0;x<W;x+=r(9,22))pine(x,p[Math.round(x/W*n)]+10,r(24,50)+i*17+(Math.abs(x-640)>430?i*18:0));mist(548+i*58,40,.34-i*.07,mix(C.hor,C.light,.35))}}];
+
+/* پرداخت نهایی: آرامشِ پشت آیه، وینیت و دانهٔ ظریف */
+var grain=null;
+function finish(){g.save();g.translate(640,340);g.scale(1.75,1);var q=g.createRadialGradient(0,0,0,0,0,330);
+  q.addColorStop(0,rgba(C.top,.5));q.addColorStop(.55,rgba(C.top,.34));q.addColorStop(1,rgba(C.top,0));box(q,-640,-360,1280,760);g.restore();
+  q=g.createRadialGradient(640,360,340,640,360,800);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.45)');box(q,0,0,W,H);
+  if(!grain){grain=canvas(160,160);var k=grain.getContext('2d'),n=seed(9),i;for(i=0;i<1800;i++){k.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(0,0,0,.07)';k.fillRect(n()*160|0,n()*160|0,1,1)}}
+  box(g.createPattern(grain,'repeat'),0,0,W,H);
+  g.save();g.globalAlpha=.2;box(g.createPattern(arabesque(C.design,C.gold),'repeat'),0,0,W,H);g.restore()}
+
+/* ───────── موتور پیش‌ساخت و نمایش ───────── */
+var cache={},queue=[],now=null,shown=null,job=null,timer=0,busy=false,holdUntil=0;
+var imgs=[document.getElementById('p'),document.getElementById('q')],front=0,token=0;
+function item(i,fam,pal){var f=fam<0?i%FAM:fam%FAM;return{i:i,f:f,p:pal,key:i+':'+f+':'+pal.join()}}
+function start(it){var k=PAL[it.i%PAL.length].split(' ').map(function(h){return'#'+h}),
+    p=[k[0],mix(k[0],k[3],.35),k[3],k[2],k[1],k[2]],rn=seed(it.i*7919+17),c={bg1:p[0],bg2:p[1],a:p[2],b:p[3],gold:p[4],light:p[5],design:it.i%110};
+  c.top=mix(c.bg1,'#000000',.12);c.mid=mix(c.bg2,c.a,.3);c.hor=mix(c.a,c.light,.24);
+  R=rn;C=c;var steps=S[it.f]();steps.push(finish);return{it:it,steps:steps,n:0,R:rn,C:c}}
+function need(){if(now&&!cache[now.key])return now;for(var i=0;i<queue.length;i++)if(!cache[queue[i].key])return queue[i];return null}
+function wake(ms){if(!timer&&!busy)timer=setTimeout(tick,ms)}
+function tick(){timer=0;var want=need();if(!want){job=null;return}
+  var urgent=want===now;
+  if(!urgent&&Date.now()<holdUntil){wake(holdUntil-Date.now());return}
+  if(!job||job.it.key!==want.key){job=start(want);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  R=job.R;C=job.C;job.steps[job.n++]();
+  if(job.n<job.steps.length){wake(urgent?0:30);return}
+  var key=job.it.key;job=null;busy=true;
+  function done(url){busy=false;cache[key]=url;trim();if(now&&now.key===key)show();wake(30)}
+  if(work.toBlob)work.toBlob(function(b){done(URL.createObjectURL(b))},'image/jpeg',.93);else done(work.toDataURL('image/jpeg',.93))}
+function trim(){var keep={},k;if(now)keep[now.key]=1;if(shown)keep[shown]=1;queue.forEach(function(q){keep[q.key]=1});
+  var keys=Object.keys(cache),extra=keys.length-16;for(k=0;k<keys.length&&extra>0;k++)if(!keep[keys[k]]){if(cache[keys[k]].indexOf('blob:')===0)URL.revokeObjectURL(cache[keys[k]]);delete cache[keys[k]];extra--}}
+function show(){var key=now.key;if(key===shown)return;var t=++token,first=shown===null,nx=1-front,el=imgs[nx],old=imgs[front];
+  el.style.transition='none';el.style.opacity=0;el.style.zIndex=2;old.style.zIndex=1;
+  function go(){if(t!==token)return;el.onload=null;shown=key;front=nx;holdUntil=Date.now()+900;
+    el.offsetWidth;el.style.transition=first?'none':'opacity .55s ease';el.style.opacity=1;
+    if(!first)setTimeout(function(){if(t===token)old.style.opacity=0},700)}
+  if(el.getAttribute('src')===cache[key]&&el.complete&&!el.decode){go();return}
+  el.src=cache[key];
+  if(el.decode)el.decode().then(go,go);else el.onload=go}
+
+/* i: شمارهٔ طرح ، fam: خانواده (-1 = خودکار) ، pal: [bg1,bg2,a,b,gold,glow] */
+window.showDesign=function(i,fam,pal){var it=item(i,fam,pal);if(now&&now.key===it.key)return;
+  /* تصویر فعلی را ثابت و کامل نگه دار تا بعدی آماده شود */
+  if(shown!==null){imgs[front].style.opacity=1;imgs[1-front].style.opacity=0}token++;
+  now=it;if(cache[it.key])show();if(timer){clearTimeout(timer);timer=0}wake(0)};
+/* فهرست [[i,fam,pal],…] آیه‌هایی که بعداً لازم می‌شوند */
+window.preloadDesigns=function(list){queue=list.map(function(a){return item(a[0],a[1],a[2])});if(holdUntil<Date.now())holdUntil=Date.now()+500;wake(60)};
+</script>

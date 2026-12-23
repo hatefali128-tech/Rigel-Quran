@@ -1,0 +1,51 @@
+adb uninstall ir.fena.rigel_quran
+
+rm /home/ali/a/Rigel-Quran/app/build/outputs/apk/debug/*.apk
+
+cd /home/ali/a/Rigel-Quran
+find_g() { find ~/.gradle/wrapper/dists ~/gradle* /opt ~/.sdkman -path '*gradle-9.5.0/bin/gradle' 2>/dev/null | head -1; }
+G=$(find_g)
+# اگر فقط فایل زیپ محلی هست، همان را باز کن
+if [ -z "$G" ] && [ -f ~/gradle-9.5.0-bin.zip ]; then unzip -qn ~/gradle-9.5.0-bin.zip -d ~/; G=$(find_g); fi
+if [ -n "$G" ]; then echo "Gradle: $G"; "$G" assembleDebug --offline
+else echo "گریدل ۹.۵.۰ پیدا نشد؛ چیزی دانلود نشد"; fi
+
+adb install /home/ali/a/Rigel-Quran/app/build/outputs/apk/debug/*.apk
+
+
+
+
+
+
+
+/home/ali/a/Rigel-Quran/app/src/main/java/ir/fena/rigel_quran/VerseDetailActivity.kt
+
+
+
+
+adb connect 192.168.14.100:5555
+
+adb install /home/ali/a/Rigel-Quran/app/build/outputs/apk/debug/*.apk
+
+rm /home/ali/a/Rigel-Quran/app/build/outputs/apk/debug/*.apk
+
+
+
+ICON_SRC="${DOWNLOADS}/RigelQuran.png"
+POSTER_SRC="${DOWNLOADS}/PosterRigel.png"
+
+
+
+# لانچر پیش‌فرض اندروید تی‌وی
+adb shell pm clear com.google.android.tvlauncher
+
+# اگر Google TV داری، این هم هست:
+adb shell pm clear com.google.android.apps.tv.launcherx
+
+
+
+/home/ali/a/Mostafa.jks
+
+bash /home/ali/a/bb.sh
+
+bash /home/ali/a/screenshot_loop.sh
