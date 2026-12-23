@@ -41,7 +41,7 @@ The project is completely free and open source.
 > Add your screenshots here.
 
 ```md
-![Home Screen](docs/screenshots/home.png)
-![Reading Screen](docs/screenshots/reading.png)
+![Home Screen](https://github.com/hatefali128-tech/Rigel-Quran/blob/main/PosterRigel.png)
+![Reading Screen](https://github.com/hatefali128-tech/Rigel-Quran/blob/main/RigelQuran.png)
 ![Translation Screen](docs/screenshots/translation.png)
 ![Android TV](docs/screenshots/tv.png)
